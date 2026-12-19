@@ -1,0 +1,12 @@
+[package]
+name = "coker-python-common"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[dependencies]
+coker-bytecode = { path = "../coker-bytecode" }
+coker-runtime = { path = "../coker-runtime", features = ["autodiff"] }
+pyo3.workspace = true

@@ -353,10 +353,9 @@ def _discover_backend(name: str) -> None:
             or find_spec(dependency) is not None
         ):
             raise
-        requirement = " (requires Python >=3.11)" if name == "jax" else ""
         raise ImportError(
             f"Backend {name!r} requires optional dependency {dependency!r}. "
-            f'Install it with pip install "coker[{name}]"{requirement}.'
+            f'Install it with pip install "coker[{name}]".'
         ) from error
     register_backend(name, factory)
 

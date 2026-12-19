@@ -1,0 +1,16 @@
+[package]
+name = "coker-bytecode"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[features]
+default = ["std"]
+std = ["rkyv/std"]
+
+[dependencies]
+rkyv.workspace = true
+thiserror.workspace = true
+libm.workspace = true

@@ -1,0 +1,25 @@
+[package]
+name = "coker-runtime-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+authors.workspace = true
+build = "build.rs"
+
+[lib]
+name = "coker_runtime_ffi"
+crate-type = ["rlib"]
+
+[features]
+default = ["std"]
+std = ["coker-bytecode/std"]
+# Standalone C SDK support. SDK builds disable default features; enabling std
+# deliberately leaves allocator/panic ownership with the Rust host instead.
+freestanding = []
+autodiff = ["coker-runtime/autodiff"]
+
+[dependencies]
+coker-bytecode = { path = "../coker-bytecode", default-features = false }
+coker-runtime = { path = "../coker-runtime" }
+coker-qp = { path = "../coker-qp" }

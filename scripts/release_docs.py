@@ -311,7 +311,6 @@ def main() -> int:
     arguments = parser.parse_args()
     try:
         if arguments.command == "prepare":
-            # Tool-only TOML parsing stays out of imports on supported Python 3.10.
             import tomllib
 
             with arguments.project.open("rb") as source:

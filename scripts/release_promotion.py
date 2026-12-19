@@ -15,13 +15,9 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tomllib
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
-
-if sys.version_info >= (3, 11):
-    import tomllib
-else:
-    import tomli as tomllib
 
 from packaging.version import Version
 

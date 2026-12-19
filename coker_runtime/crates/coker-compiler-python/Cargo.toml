@@ -1,0 +1,24 @@
+[package]
+name = "coker-compiler-python"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[lib]
+name = "coker_compiler"
+crate-type = ["cdylib"]
+test = false
+[features]
+python-test-support = []
+
+
+[dependencies]
+coker-python-common = { path = "../coker-python-common" }
+coker-compiler = { path = "../coker-compiler" }
+coker-deployment = { path = "../coker-deployment" }
+coker-bytecode = { path = "../coker-bytecode" }
+coker-runtime = { path = "../coker-runtime", features = ["autodiff"] }
+pyo3.workspace = true
+rkyv.workspace = true

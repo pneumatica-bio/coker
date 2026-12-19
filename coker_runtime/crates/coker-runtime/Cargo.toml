@@ -1,0 +1,25 @@
+[package]
+name = "coker-runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+authors.workspace = true
+build = "build.rs"
+[lib]
+crate-type = ["rlib"]
+
+
+[features]
+test-support = []
+autodiff = []
+[dependencies]
+coker-bytecode = { path = "../coker-bytecode", default-features = false }
+coker-qp = { path = "../coker-qp" }
+libm.workspace = true
+rkyv.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+coker-bytecode = { path = "../coker-bytecode", features = ["std"] }
+rkyv.workspace = true

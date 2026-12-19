@@ -233,6 +233,8 @@ docs/_build/
 .python-version
 
 Cargo.lock
+!/coker_runtime/Cargo.lock
+!/coker_runtime/crates/coker-runtime-ffi/include/
 
 *.f360
 

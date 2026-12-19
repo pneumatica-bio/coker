@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.12", "3.13"]
 
     steps:
       - uses: actions/checkout@v5
@@ -88,14 +88,14 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python: ["3.10", "3.13"]
+        python: ["3.12", "3.13"]
         profile: [base]
         include:
-          - {os: ubuntu-latest, python: "3.11", profile: casadi}
+          - {os: ubuntu-latest, python: "3.12", profile: casadi}
           - {os: ubuntu-latest, python: "3.13", profile: casadi}
-          - {os: ubuntu-latest, python: "3.11", profile: jax}
+          - {os: ubuntu-latest, python: "3.12", profile: jax}
           - {os: ubuntu-latest, python: "3.13", profile: jax}
-          - {os: ubuntu-latest, python: "3.11", profile: pytorch}
+          - {os: ubuntu-latest, python: "3.12", profile: pytorch}
           - {os: ubuntu-latest, python: "3.13", profile: pytorch}
     steps:
       - uses: actions/checkout@v5

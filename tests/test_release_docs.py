@@ -283,9 +283,6 @@ def test_verify_cli_reports_page_failure_from_external_working_directory(
     assert "Release documentation verification failed:" in result.stderr
 
 
-@pytest.mark.skipif(
-    sys.version_info < (3, 11), reason="prepare CLI uses tool-only tomllib"
-)
 def test_prepare_cli_reads_project_metadata(publication, tmp_path):
     html, project, readme = publication
     project_path = tmp_path / "pyproject.toml"

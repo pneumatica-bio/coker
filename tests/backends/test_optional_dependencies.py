@@ -69,8 +69,6 @@ except ImportError as error:
     assert 'pip install "coker[{backend_name}]"' in str(error), str(error)
     assert isinstance(error.__cause__, ModuleNotFoundError)
     assert error.__cause__.name == {dependency!r}
-    if {backend_name!r} == "jax":
-        assert "Python >=3.11" in str(error)
 else:
     raise AssertionError("missing backend unexpectedly loaded")
 """,

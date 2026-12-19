@@ -62,9 +62,8 @@ convention describes the work; titles are not the source of release-note entries
 
 ## Development
 
-The repository uses `uv` for environment management. Use Python 3.11 or newer
-for development with all optional backends; the base package supports Python
-3.10, but JAX requires Python 3.11 or newer.
+The repository uses `uv` for environment management. Use Python 3.12 or newer
+for development.
 
 Install the development, CI, and documentation tools and optional backends:
 
