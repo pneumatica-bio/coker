@@ -219,7 +219,7 @@ pub(crate) fn import<'py>(
             } else {
                 let index = graph.index(constraint, &importer.protocol)?;
                 let raw = graph.nodes.get_item(index)?;
-                let tuple = raw.downcast::<PyTuple>().map_err(|_| {
+                let tuple = raw.cast::<PyTuple>().map_err(|_| {
                     invalid("QP constraint must be a comparison or BoundedConstraint")
                 })?;
                 if tuple.len() != 3 {
@@ -311,7 +311,7 @@ pub(crate) fn import<'py>(
     importer.info.ordinary_programs = ordinary_callees.len();
     importer.info.private_programs = 1;
     let canonical = py
-        .allow_threads(|| {
+        .detach(|| {
             coker_compiler::canonicalise_qp(
                 dag,
                 decision_inputs,

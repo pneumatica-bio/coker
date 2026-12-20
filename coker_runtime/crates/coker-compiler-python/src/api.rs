@@ -113,7 +113,7 @@ fn compile_composition(
         settings.max_iterations = value;
     }
     let (artifact, diagnostics) = py
-        .allow_threads(move || {
+        .detach(move || {
             compiler_core::compile_module_composition_profiled(&composition, settings, profile)
         })
         .map_err(artifact_error)?;

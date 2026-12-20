@@ -13,6 +13,34 @@ def identity_handle(coker_backend):
     return identity, coker_backend.lower(identity)
 
 
+@pytest.mark.parametrize("shape", [(0,), (2, 0, 3)])
+@pytest.mark.parametrize("mixed_outputs", [False, True])
+def test_zero_width_outputs_match_numpy(coker_backend, shape, mixed_outputs):
+    def implementation(empty, value):
+        return (empty, value + 1, None, empty) if mixed_outputs else empty
+
+    arguments = [VectorSpace("empty", shape), Scalar("value")]
+    inputs = [np.empty(shape, dtype=np.float32), 2.0]
+    numpy_function = function(arguments, implementation, backend="numpy")
+    coker_function = function(arguments, implementation, backend="coker")
+
+    expected = numpy_function.lower().execute(inputs)
+    lowered = coker_function.lower()
+    public_result = coker_function(*inputs)
+    if not mixed_outputs:
+        public_result = (public_result,)
+    for actual in (lowered.execute(inputs), public_result):
+        assert lowered.signature == coker_function.signature
+        assert len(actual) == len(expected)
+        for actual_output, expected_output in zip(actual, expected, strict=True):
+            if expected_output is None:
+                assert actual_output is None
+            else:
+                assert isinstance(actual_output, np.ndarray) or np.isscalar(actual_output)
+                assert np.shape(actual_output) == np.shape(expected_output)
+                np.testing.assert_array_equal(actual_output, expected_output)
+
+
 def test_coker_backend_converts_and_reshapes_arrays(coker_backend):
     values = np.array([1.0, 2.0], dtype=np.float32)
     backend_values = coker_backend.to_backend_array(values)

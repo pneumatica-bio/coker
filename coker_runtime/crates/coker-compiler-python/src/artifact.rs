@@ -21,7 +21,7 @@ fn boundary_error(
     actual: Option<usize>,
 ) -> PyErr {
     let message = message.into();
-    Python::with_gil(|py| {
+    Python::attach(|py| {
         let result = (|| -> PyResult<PyErr> {
             // Resolve the runtime's actual exception class, not an independent
             // Rust create_exception type in this extension's shared library.
@@ -40,7 +40,7 @@ fn boundary_error(
 
 fn bind_error(error: BindError) -> PyErr {
     let (kind, expected, actual) = host_errors::bind_fields(&error);
-    Python::with_gil(|py| {
+    Python::attach(|py| {
         let result = (|| -> PyResult<PyErr> {
             let exception = py
                 .import("coker_runtime")?
@@ -58,7 +58,7 @@ fn bind_error(error: BindError) -> PyErr {
 fn execute_error(error: ExecuteError) -> PyErr {
     let (kind, expected, actual) = host_errors::execute_fields(&error);
     let exception = boundary_error(kind, error.to_string(), expected, actual);
-    Python::with_gil(|py| {
+    Python::attach(|py| {
         host_errors::set_execute_identity(exception.value(py).as_any(), &error)
             .map(|_| exception)
             .unwrap_or_else(|error| error)
@@ -147,7 +147,7 @@ fn diagnostic_object<'py>(
 }
 
 fn qp_outcome_error(failure: &QpFailure, diagnostics: &[QpDiagnostic]) -> PyErr {
-    Python::with_gil(|py| {
+    Python::attach(|py| {
         let result = (|| -> PyResult<PyErr> {
             let runtime = py.import("coker_runtime")?;
             let qps = PyList::empty(py);
@@ -221,7 +221,7 @@ impl PyCompiledArtifact {
                 "loads",
                 (manifest.to_json().map_err(crate::artifact_error)?,),
             )?
-            .downcast_into::<PyDict>()
+            .cast_into::<PyDict>()
             .map_err(Into::into)
     }
 

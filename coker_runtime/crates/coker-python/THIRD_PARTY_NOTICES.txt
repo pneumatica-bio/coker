@@ -219,9 +219,9 @@ Origin: https://github.com/rust-num/num-traits
   LICENSE-APACHE: text a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2
   LICENSE-MIT: text 6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb
 
-numpy 0.23.0
+numpy 0.26.0
 Manifest licence: BSD-2-Clause
-Registry checksum: b94caae805f998a07d33af06e6a3891e38556051b8045c615470a71590e13e78
+Registry checksum: 9b2dba356160b54f5371b550575b78130a54718b4c6e46b3f33a6da74a27e78b
 Origin: https://github.com/PyO3/rust-numpy
   LICENSE: text 57088c28c5ea50e729a06c3b04de70c41e496a5b753d75a744e2abbf60a2448f
 
@@ -272,37 +272,37 @@ Registry checksum: 7347867d0a7e1208d93b46767be83e2b8f978c3dad35f775ac8d8847551d6
 Origin: https://github.com/rkyv/ptr_meta
   LICENSE: text 635111a955495b5d8d34b8052f69656e8e45f6437f9266329077b9aad5fbe8d3
 
-pyo3 0.23.5
+pyo3 0.26.0
 Manifest licence: MIT OR Apache-2.0
-Registry checksum: 7778bffd85cf38175ac1f545509665d0b9b92a198ca7941f131f85f7a4f9a872
+Registry checksum: 7ba0117f4212101ee6544044dae45abe1083d30ce7b29c4b5cbdfa2354e07383
 Origin: https://github.com/pyo3/pyo3
   LICENSE-APACHE: text 32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9
   LICENSE-MIT: text afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6
 
-pyo3-build-config 0.23.5
+pyo3-build-config 0.26.0
 Manifest licence: MIT OR Apache-2.0
-Registry checksum: 94f6cbe86ef3bf18998d9df6e0f3fc1050a8c5efa409bf712e661a4366e010fb
+Registry checksum: 4fc6ddaf24947d12a9aa31ac65431fb1b851b8f4365426e182901eabfb87df5f
 Origin: https://github.com/pyo3/pyo3
   LICENSE-APACHE: text 32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9
   LICENSE-MIT: text afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6
 
-pyo3-ffi 0.23.5
+pyo3-ffi 0.26.0
 Manifest licence: MIT OR Apache-2.0
-Registry checksum: e9f1b4c431c0bb1c8fb0a338709859eed0d030ff6daa34368d3b152a63dfdd8d
+Registry checksum: 025474d3928738efb38ac36d4744a74a400c901c7596199e20e45d98eb194105
 Origin: https://github.com/pyo3/pyo3
   LICENSE-APACHE: text 32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9
   LICENSE-MIT: text afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6
 
-pyo3-macros 0.23.5
+pyo3-macros 0.26.0
 Manifest licence: MIT OR Apache-2.0
-Registry checksum: fbc2201328f63c4710f68abdf653c89d8dbc2858b88c5d88b0ff38a75288a9da
+Registry checksum: 2e64eb489f22fe1c95911b77c44cc41e7c19f3082fc81cce90f657cdc42ffded
 Origin: https://github.com/pyo3/pyo3
   LICENSE-APACHE: text 32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9
   LICENSE-MIT: text afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6
 
-pyo3-macros-backend 0.23.5
+pyo3-macros-backend 0.26.0
 Manifest licence: MIT OR Apache-2.0
-Registry checksum: fca6726ad0f3da9c9de093d6f116a93c1a38e417ed73bf138472cf4064f72028
+Registry checksum: 100246c0ecf400b475341b8455a9213344569af29a3c841d29270e53102e0fcf
 Origin: https://github.com/pyo3/pyo3
   LICENSE-APACHE: text 32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9
   LICENSE-MIT: text afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6
@@ -414,9 +414,9 @@ Origin: https://github.com/dtolnay/syn
   LICENSE-APACHE: text 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
   LICENSE-MIT: text 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
 
-target-lexicon 0.12.16
+target-lexicon 0.13.6
 Manifest licence: Apache-2.0 WITH LLVM-exception
-Registry checksum: 61c41af27dd6d1e27b1b16b489db798443478cef1f06a660c96db617ba5de3b1
+Registry checksum: 8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da
 Origin: https://github.com/bytecodealliance/target-lexicon
   LICENSE: text 268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5
 

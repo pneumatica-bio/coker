@@ -210,6 +210,18 @@ class CokerArtifactFunction(LoweredFunction):
             self._bound_functions = bound_functions
             self._bound_key = bound_key
             self._artifact = None
+        numeric_inputs = []
+        for node, value in zip(
+            self.function.tape.input_indicies, arrays, strict=True
+        ):
+            dimension = self.function.tape.dim[node]
+            if isinstance(dimension, FunctionSpace):
+                continue
+            if not dimension.is_scalar() and int(np.prod(dimension.dim)) == 0:
+                if np.asarray(value).size != 0:
+                    raise ValueError("zero-width input must be empty")
+                continue
+            numeric_inputs.append(value)
         if all(
             output is None
             or (
@@ -219,17 +231,10 @@ class CokerArtifactFunction(LoweredFunction):
             )
             for output in self.function.output
         ):
-            return tuple(None for _ in self.function.output)
-        arrays = tuple(
-            value
-            for node, value in zip(
-                self.function.tape.input_indicies, arrays, strict=True
-            )
-            if not isinstance(self.function.tape.dim[node], FunctionSpace)
-        )
+            return tuple(self._restore_outputs(()))
         arrays = tuple(
             np.ascontiguousarray(np.asarray(value, dtype=np.float32).reshape(-1))
-            for value in arrays
+            for value in numeric_inputs
         )
         return tuple(
             self._restore_outputs(
@@ -241,9 +246,7 @@ class CokerArtifactFunction(LoweredFunction):
         outputs = []
         cursor = 0
         for output in self.function.output:
-            if output is None or (
-                not output.dim.is_scalar() and int(np.prod(output.dim.dim)) == 0
-            ):
+            if output is None:
                 outputs.append(None)
                 continue
             size = int(np.prod(output.dim.dim)) if not output.dim.is_scalar() else 1

@@ -202,6 +202,9 @@ impl<'py> Importer<'py> {
         for position in 0..graph.input_indices.len() {
             let index = graph.input_indices[position];
             if index >= 0 && !graph.function_inputs.contains(&(index as usize)) {
+                if width(&self.protocol.shape(&graph.dims[index as usize])?)? == 0 {
+                    continue;
+                }
                 let node = graph.lower(index as usize, self, id)?;
                 graph
                     .builder
@@ -439,7 +442,7 @@ impl<'py> FunctionGraph<'py> {
         }
         let raw = self.nodes.get_item(index)?;
         let tuple = raw
-            .downcast::<PyTuple>()
+            .cast::<PyTuple>()
             .map_err(|_| unsupported("callee source is not FUNCTION or BIND"))?;
         let operation = tuple.get_item(0)?;
         if !operation.is_instance(&importer.protocol.op)? {

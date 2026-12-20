@@ -285,7 +285,7 @@ impl<'py> FunctionGraph<'py> {
             return Ok(false);
         }
         let raw = self.nodes.get_item(index)?;
-        let Ok(tuple) = raw.downcast::<PyTuple>() else {
+        let Ok(tuple) = raw.cast::<PyTuple>() else {
             return Ok(false);
         };
         if tuple.len() != 2 {
@@ -350,7 +350,7 @@ impl<'py> FunctionGraph<'py> {
         }
         let raw = self.nodes.get_item(index)?;
         let tuple = raw
-            .downcast::<PyTuple>()
+            .cast::<PyTuple>()
             .map_err(|_| unsupported("unsupported ordinary tape node"))?;
         if tuple.is_empty() {
             return Err(invalid("empty operation tuple"));

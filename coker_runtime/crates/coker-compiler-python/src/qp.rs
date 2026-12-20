@@ -65,7 +65,7 @@ impl PyQpSettings {
         if let Some(kwargs) = kwargs {
             let real_type = py.import("numbers")?.getattr("Real")?;
             for (name, value) in kwargs {
-                let name = name.downcast::<PyString>()?.to_str()?;
+                let name = name.cast::<PyString>()?.to_str()?;
                 let real_target = match name {
                     "termination_tolerance" => &mut settings.termination_tolerance,
                     "pmm_delta" => &mut settings.pmm_delta,
@@ -443,7 +443,7 @@ impl PyMathematicalProgram {
         let profile = selected_profile(Some(profile))?;
         let settings = settings.map(|settings| settings.settings.clone());
         let (artifact, diagnostics) = py
-            .allow_threads(|| {
+            .detach(|| {
                 if let Some(settings) = settings {
                     compiler_core::compile_qp_program_with_settings_profiled(
                         &self.program,
