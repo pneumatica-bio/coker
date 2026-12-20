@@ -21,7 +21,7 @@ workflows and limitations before choosing a backend.
 
 ## Install and try
 
-The base package requires Python 3.10 or newer and includes NumPy and SymPy:
+The base package requires Python 3.12 or newer and includes NumPy and SymPy:
 
 ```bash
 pip install coker
@@ -135,7 +135,7 @@ For the execution model and design rationale, read the [architecture guide][arch
 | CasADi | Solver-backed optimisation, dynamics, and symbolic workflows | `pip install "coker[casadi]"` |
 | SymPy | Symbolic inspection and expression manipulation | Included in the base package |
 | PyTorch | Tensor execution, autograd, and supported fitting workflows | `pip install "coker[pytorch]"` |
-| JAX | Alternate array execution; Python 3.11 or newer | `pip install "coker[jax]"` |
+| JAX | Alternate array execution | `pip install "coker[jax]"` |
 
 Backends are not interchangeable for every operation or solver. Follow the
 [backend tutorial][backend-tutorial] to compare numerical and symbolic execution,
@@ -148,8 +148,8 @@ Coker is in active, alpha-stage development. Public APIs may change, and support
 for a workflow on one backend does not imply support on the others.
 
 Installed-wheel CI covers the base NumPy/SymPy package on Ubuntu, Windows, and
-macOS with Python 3.10 and 3.13. Individual CasADi, JAX, and PyTorch extras are
-checked on Ubuntu with Python 3.11 and 3.13; optional extras on Windows/macOS are
+macOS with Python 3.12 and 3.13. Individual CasADi, JAX, and PyTorch extras are
+checked on Ubuntu with Python 3.12 and 3.13; optional extras on Windows/macOS are
 outside this isolated-wheel coverage. These checks do not certify every backend
 feature on every platform.
 

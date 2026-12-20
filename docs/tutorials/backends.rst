@@ -23,8 +23,8 @@ Install the optional dependencies for CasADi and PyTorch:
 NumPy and SymPy are included in the base installation. The PyTorch examples
 use CPU tensors and do not require CUDA.
 
-JAX is another bundled backend. It requires Python 3.11 or newer and
-``pip install "coker[jax]"``. This lesson does not include a JAX execution or
+JAX is another bundled backend. Install it with ``pip install "coker[jax]"``.
+This lesson does not include a JAX execution or
 native-extraction walkthrough; see :doc:`../backends` for its capabilities.
 
 Choose a backend

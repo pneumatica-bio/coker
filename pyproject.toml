@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "coker"
-version = "0.4.4"
-requires-python = ">=3.10"
+version = "0.5.0"
+requires-python = ">=3.12"
 authors = [
     {name = "Peter Cudmore", email = "drpetercudmore@gmail.com"}
 ]
@@ -46,7 +46,7 @@ casadi = [
     "casadi>=3.7.0,<3.8.0",
 ]
 jax = [
-    "jax>=0.10,<0.11; python_version >= '3.11'",
+    "jax>=0.10,<0.11",
 ]
 pytorch = [
     "torch>=2.0,<3",
@@ -67,7 +67,6 @@ ci = [
     "black==25.1.0",
     "flake8>=7.1.1,<8",
     "packaging>=24,<27",
-    "tomli>=2,<3; python_version < '3.11'",
 ]
 docs = [
     "sphinx>=7.0",
@@ -87,7 +86,7 @@ markers = [
 ]
 [tool.black]
 line-length = 88
-target-version = ["py310", "py311", "py312", "py313"]
+target-version = ["py312", "py313"]
 
 [[tool.uv.index]]
 name = "pytorch-cu130"

@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.12", "3.13"]
 
     steps:
       - uses: actions/checkout@v5
@@ -46,6 +46,83 @@ jobs:
         run: uv sync --frozen --group ci --extra casadi --extra jax --extra pytorch
       - name: Run default test suite
         run: uv run pytest -m "not perf"
+
+  rust-backend:
+    name: Rust backend / ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: "3.12"}
+          - {os: ubuntu-latest, python: "3.13"}
+          - {os: ubuntu-latest, python: "3.14"}
+          - {os: windows-latest, python: "3.13"}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref || github.event.pull_request.head.sha || github.sha }}
+      - uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+      - name: Build and test the local backend
+        shell: python
+        env:
+          PYTHON_VERSION: ${{ matrix.python }}
+        run: |
+          import os
+          from pathlib import Path
+          import subprocess
+
+          root = Path.cwd()
+          environment = Path(os.environ["RUNNER_TEMP"]) / "rust-backend"
+          subprocess.run(
+              ["uv", "--no-config", "venv", "--python",
+               os.environ["PYTHON_VERSION"], str(environment)],
+              check=True,
+          )
+          python = environment / (
+              "Scripts/python.exe" if os.name == "nt" else "bin/python"
+          )
+          subprocess.run(
+              ["uv", "--no-config", "pip", "install", "--python", str(python),
+               str(root), "pytest", "maturin==1.15.0",
+               "numpy>=2.5,<2.6", "scipy>=1.18,<1.19"],
+              check=True,
+          )
+          os.environ["VIRTUAL_ENV"] = str(environment)
+          manifests = [
+              root / "coker_runtime" / "crates" / "coker-python" / "Cargo.toml",
+              root / "coker_runtime" / "crates" / "coker-compiler-python" / "Cargo.toml",
+          ]
+          for manifest in manifests:
+              if os.environ["PYTHON_VERSION"] == "3.14":
+                  subprocess.run(
+                      [str(python), "-m", "maturin", "build", "--manifest-path",
+                       str(manifest), "--interpreter", str(python)],
+                      check=True,
+                  )
+                  subprocess.run(
+                      [str(python), "-m", "maturin", "sdist", "--manifest-path",
+                       str(manifest)],
+                      check=True,
+                  )
+              subprocess.run(
+                  [str(python), "-m", "maturin", "develop", "--manifest-path",
+                   str(manifest), "--features", "python-test-support"],
+                  check=True,
+              )
+          subprocess.run(
+              ["uv", "--no-config", "pip", "install", "--python", str(python),
+               "--no-deps", str(root / "coker_runtime" / "python")],
+              check=True,
+          )
+          subprocess.run(
+              [str(python), "-m", "pytest", "coker_runtime/python/tests"],
+              check=True,
+          )
 
   wheel:
     name: Build installed-smoke artifact
@@ -88,14 +165,14 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python: ["3.10", "3.13"]
+        python: ["3.12", "3.13"]
         profile: [base]
         include:
-          - {os: ubuntu-latest, python: "3.11", profile: casadi}
+          - {os: ubuntu-latest, python: "3.12", profile: casadi}
           - {os: ubuntu-latest, python: "3.13", profile: casadi}
-          - {os: ubuntu-latest, python: "3.11", profile: jax}
+          - {os: ubuntu-latest, python: "3.12", profile: jax}
           - {os: ubuntu-latest, python: "3.13", profile: jax}
-          - {os: ubuntu-latest, python: "3.11", profile: pytorch}
+          - {os: ubuntu-latest, python: "3.12", profile: pytorch}
           - {os: ubuntu-latest, python: "3.13", profile: pytorch}
     steps:
       - uses: actions/checkout@v5

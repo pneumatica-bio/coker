@@ -1,7 +1,7 @@
 Installation
 ============
 
-Use Python 3.10 or newer. Create an isolated environment before installing Coker.
+Use Python 3.12 or newer. Create an isolated environment before installing Coker.
 On Linux or macOS:
 
 .. code-block:: bash
@@ -42,7 +42,7 @@ Install optional backends as needed:
    python -m pip install "coker[pytorch]"
    python -m pip install "coker[jax]"
 
-JAX requires Python 3.11 or newer. Plotting examples also require
+Plotting examples also require
 ``python -m pip install matplotlib``; Coker itself does not require Matplotlib.
 External backend plugins are installed separately. See :doc:`../backends` for
 backend capabilities and dependencies.

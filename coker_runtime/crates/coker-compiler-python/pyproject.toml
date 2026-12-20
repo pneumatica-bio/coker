@@ -1,0 +1,15 @@
+[build-system]
+requires = ["maturin==1.15.0"]
+build-backend = "maturin"
+
+[project]
+name = "coker-compiler"
+version = "0.5.0"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2"]
+license = "MPL-2.0 AND MIT AND (Apache-2.0 WITH LLVM-exception) AND Unicode-3.0"
+license-files = ["LICENSE.txt", "THIRD_PARTY_NOTICES.txt", "DEPLOYMENT_DEPENDENCY_NOTICES.txt", "FILESYSTEM_DEPENDENCY_NOTICES.txt", "FILESYSTEM_COPYRIGHT_NOTICES.txt"]
+
+[tool.maturin]
+module-name = "coker_compiler"
+strip = true

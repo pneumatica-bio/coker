@@ -16,7 +16,7 @@ backends needed by your chosen recipes:
 
    pip install "coker[casadi,jax,pytorch]"
 
-JAX requires Python 3.11 or newer. The CasADi export recipe continues its import
+The CasADi export recipe continues its import
 recipe; the other recipes are independent. The PyTorch recipes use CPU
 ``float64`` tensors; CUDA is not required.
 

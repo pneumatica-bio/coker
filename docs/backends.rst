@@ -18,13 +18,35 @@ lookup, selection and lowering contracts.
 For a worked introduction, see :doc:`tutorials/backends`; for a first function,
 start with :doc:`basics/getting_started`.
 
+Rust backend from a source checkout
+-----------------------------------
+
+The optional ``coker`` backend compiles Coker graphs to artifacts for the Rust
+runtime. It is distributed as three packages built from this repository. Its
+current package requirements are Python 3.12 or newer, NumPy >=2.5,<2.6 and
+SciPy >=1.18,<1.19; the base Coker package retains its own requirements.
+Building the native extensions requires a Rust toolchain.
+
+From the repository root, install the matching packages into the same
+environment:
+
+.. code-block:: console
+
+   python -m pip install .
+   python -m pip install ./coker_runtime/crates/coker-python
+   python -m pip install ./coker_runtime/crates/coker-compiler-python
+   python -m pip install ./coker_runtime/python
+
+Select it with ``backend="coker"``. The compiler, runtime and backend package
+versions must match the installed Coker version. These source-build instructions
+do not imply prebuilt wheel availability or platform certification.
+
 Missing optional dependencies
 -----------------------------
 
 Looking up ``casadi``, ``jax``, or ``pytorch`` without its dependency raises an
 ``ImportError`` naming the backend and its ``pip install "coker[...]"`` command.
-The JAX extra requires Python >=3.11; on Python 3.10, upgrade Python before
-installing ``coker[jax]``. The original ``ModuleNotFoundError`` is preserved as
+The original ``ModuleNotFoundError`` is preserved as
 the exception's cause. Import failures from installed but broken dependencies
 or third-party plugins retain their original diagnostics. Backend lookup stays
 lazy: base NumPy evaluation and plugin registration do not load optional backends.
@@ -62,7 +84,7 @@ Backend capability matrix
    * - ``jax``
      - JAX-native array evaluation and differentiation through public and packed
        function calls.
-     - Install with ``pip install "coker[jax]"``; Python 3.11 or newer.
+     - Install with ``pip install "coker[jax]"``.
      - Covered by ``tests/backends/jax/``, shared lowering-contract tests and
        isolated installed-wheel value/gradient checks.
    * - ``pytorch``
@@ -81,8 +103,8 @@ Coverage and selection
 The repository covers numerical execution with ``numpy``, ``jax``, and
 ``pytorch``, and variational solves through ``casadi``. The all-extra suite runs
 on Linux. Installed-wheel smoke checks cover the base install on Linux, Windows,
-and macOS with Python 3.10 and 3.13; isolated CasADi, JAX, and PyTorch extras
-are checked on Linux with Python 3.11 and 3.13. JAX and PyTorch smoke checks
+and macOS with Python 3.12 and 3.13; isolated CasADi, JAX, and PyTorch extras
+are checked on Linux with Python 3.12 and 3.13. JAX and PyTorch smoke checks
 use CPU execution. These checks do not certify every backend on every platform.
 CUDA-conditional mathematical-program and fixed-horizon variational fitting
 tests are not GPU release evidence.

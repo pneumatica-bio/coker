@@ -1,0 +1,30 @@
+[workspace]
+members = [
+    "crates/coker-qp",
+    "crates/coker-bytecode",
+    "crates/coker-runtime",
+    "crates/coker-runtime-ffi",
+    "crates/coker-compiler",
+    "crates/coker-deployment",
+    "crates/coker-python",
+    "crates/coker-python-common",
+    "crates/coker-compiler-python",
+    "crates/coker-bytecode-profiler",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "MPL-2.0"
+publish = false
+version = "0.5.0"
+authors = ["Peter Cudmore <drpetercudmore@gmail.com>"]
+
+[workspace.dependencies]
+libm = "0.2"
+pyo3 = { version = "0.26", features = ["macros", "extension-module"] }
+numpy = "0.26"
+rkyv = { version = "0.8", default-features = false, features = ["alloc", "bytecheck", "pointer_width_64"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = { version = "2", default-features = false }

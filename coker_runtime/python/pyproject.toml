@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coker-backend"
+version = "0.5.0"
+requires-python = ">=3.12"
+license = "MPL-2.0"
+license-files = ["LICENSE.txt", "THIRD_PARTY_NOTICES.txt"]
+dependencies = [
+    "coker==0.5.0",
+    "coker-runtime==0.5.0",
+    "coker-compiler==0.5.0",
+    "numpy>=2.5,<2.6",
+    "scipy>=1.18,<1.19",
+]
+
+[project.entry-points."coker.backends"]
+coker = "coker_backend:CokerBackend"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["coker_backend*"]
+namespaces = false
